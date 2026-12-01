@@ -1,6 +1,14 @@
-# healthguard-analytics
+# 🏥 HealthGuard Analytics
 
-**HealthGuard: Healthcare Provider Fraud & Readmission Dashboard**
+**Healthcare provider fraud & readmission risk dashboard: Django + scikit-learn, from notebook to working product.**
+
+[![CI](https://github.com/Midhun-Das-L/healthguard-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Midhun-Das-L/healthguard-analytics/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-4.2%2B-092E20?logo=django&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Midhun-Das-L/healthguard-analytics)
 
 A working Django application built from the business idea in `notebooks/fraud_detection.ipynb`:
 **find Medicare providers whose claims look fraudulent**, so investigators can focus on the riskiest
@@ -52,6 +60,19 @@ Run the test suite with `python manage.py test home`.
 * **Readmission:** uses your real `model_data.csv` (6,773 prepared diabetic encounters). The data is only
   weakly predictive (hold-out ROC-AUC ≈ 0.59), but the High-risk group is readmitted about 3× as often as Low
   (18% vs 6.5%). It's useful for ranking who to call first, not for clinical decisions.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Claims CSVs<br/>Beneficiary · Inpatient · Outpatient] --> B[Feature pipeline<br/>31 provider-level features]
+    B --> C[Model comparison<br/>LogReg · Random Forest · SVC]
+    C --> D[(Saved model<br/>ml_models/)]
+    D --> E[Scoring batch]
+    E --> F[(Database<br/>ProviderScore · EncounterScore)]
+    F --> G[Dashboard & risk list]
+    G --> H[Investigator workflow<br/>status · notes · reviewer]
+```
 
 ## Project layout
 
