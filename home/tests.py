@@ -81,8 +81,11 @@ class HealthGuardTests(TestCase):
         self.assertEqual(batch.providers.count(), batch.n_providers)
 
     def test_upload_rejects_bad_file(self):
-        bad = SimpleUploadedFile("x.csv", b"a,b\n1,2\n", content_type="text/csv")
-        resp = self.client.post(reverse("fraud_upload"), {"beneficiary": bad, "inpatient": bad, "outpatient": bad})
+        def bad(name):
+            # one object per field: a shared upload is consumed by the first field and looks empty to the rest
+            return SimpleUploadedFile(name, b"a,b\n1,2\n", content_type="text/csv")
+        resp = self.client.post(reverse("fraud_upload"), {"beneficiary": bad("b.csv"), "inpatient": bad("i.csv"),
+                                                          "outpatient": bad("o.csv")})
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "Could not score")
 
